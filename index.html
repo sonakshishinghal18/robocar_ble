@@ -10,21 +10,19 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-    background: #0a0a0f;
-    color: #fff;
+    background: #0a0a0f; color: #fff;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: flex; flex-direction: column; align-items: center;
     padding: 24px 16px 40px;
-    user-select: none;
+    user-select: none; overflow: hidden;
   }
   h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 20px; }
+
   .status-bar {
     display: flex; align-items: center; gap: 10px;
     background: #1a1a24; border: 1px solid #2a2a38;
     border-radius: 14px; padding: 10px 16px;
-    width: 100%; max-width: 360px; margin-bottom: 32px;
+    width: 100%; max-width: 360px; margin-bottom: 28px;
   }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #444; flex-shrink: 0; transition: background 0.3s; }
   .dot.connected { background: #30d158; box-shadow: 0 0 6px #30d15880; }
@@ -34,19 +32,19 @@
   .connect-btn {
     font-size: 13px; font-weight: 600; padding: 6px 14px;
     background: #1c86f5; color: #fff; border: none;
-    border-radius: 20px; cursor: pointer; transition: opacity 0.15s;
+    border-radius: 20px; cursor: pointer;
   }
-  .connect-btn:active { opacity: 0.75; }
   .connect-btn.disconnect { background: #3a3a4a; }
 
+  /* D-pad buttons */
   .dpad {
     display: grid;
-    grid-template-columns: repeat(3, 96px);
-    grid-template-rows: repeat(3, 96px);
-    gap: 10px; margin-bottom: 32px;
+    grid-template-columns: repeat(3, 88px);
+    grid-template-rows: repeat(3, 88px);
+    gap: 10px; margin-bottom: 28px;
   }
   .dpad-btn {
-    width: 96px; height: 96px; border-radius: 20px;
+    width: 88px; height: 88px; border-radius: 20px;
     border: 1px solid #2a2a3a; background: #1a1a26;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 5px;
@@ -54,41 +52,49 @@
     transition: background 0.08s, border-color 0.08s, transform 0.06s;
   }
   .dpad-btn svg { width: 28px; height: 28px; stroke: #1c86f5; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .dpad-btn span { font-size: 11px; color: #636370; letter-spacing: 0.02em; }
-  .dpad-btn.pressed {
-    background: #1c3a6a; border-color: #1c86f5; transform: scale(0.92);
-  }
+  .dpad-btn span { font-size: 11px; color: #636370; }
+  .dpad-btn.pressed { background: #1c3a6a; border-color: #1c86f5; transform: scale(0.92); }
   .dpad-btn:disabled { opacity: 0.25; pointer-events: none; }
-  .cell-empty { width: 96px; height: 96px; }
+  .cell-empty { width: 88px; height: 88px; }
 
-  .hint {
-    font-size: 12px; color: #48484a;
-    background: #141418; border: 1px solid #222228;
-    border-radius: 10px; padding: 8px 14px;
-    margin-bottom: 24px; text-align: center;
+  /* Joystick */
+  .joystick-section {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .joystick-label { font-size: 11px; font-weight: 600; color: #636370; text-transform: uppercase; letter-spacing: 0.08em; }
+  .joystick-wrap {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: #1a1a26; border: 1px solid #2a2a3a;
+    position: relative; touch-action: none;
+  }
+  .joystick-wrap.disabled { opacity: 0.25; pointer-events: none; }
+  .joystick-knob {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #1c86f5;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    transition: background 0.15s;
+    pointer-events: none;
+  }
+  .joystick-knob.active { background: #50a0ff; }
+  .zone-label {
+    position: absolute; font-size: 10px; color: #2a2a4a;
+    font-weight: 600; letter-spacing: 0.05em;
+  }
+  .zone-label.top    { top: 14px;  left: 50%; transform: translateX(-50%); }
+  .zone-label.bottom { bottom: 14px; left: 50%; transform: translateX(-50%); }
+  .zone-label.left   { left: 14px; top: 50%; transform: translateY(-50%); }
+  .zone-label.right  { right: 14px; top: 50%; transform: translateY(-50%); }
+
+  .cmd-display {
+    font-size: 13px; color: #48484a;
+    min-height: 18px; text-align: center;
   }
 
-  .voice-section {
-    width: 100%; max-width: 360px;
-    background: #1a1a24; border: 1px solid #2a2a38;
-    border-radius: 18px; padding: 16px; margin-bottom: 20px;
-  }
-  .voice-label { font-size: 11px; font-weight: 600; color: #636370; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-  .voice-btn {
-    width: 100%; padding: 14px; border-radius: 12px;
-    border: 1px solid #2a2a38; background: #0f0f1a;
-    display: flex; align-items: center; gap: 12px;
-    cursor: pointer; touch-action: manipulation;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  .voice-btn svg { width: 22px; height: 22px; stroke: #1c86f5; fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
-  .voice-btn-text { font-size: 15px; color: #aeaeb2; }
-  .voice-btn.listening { background: #1a0f0f; border-color: #ff453a; }
-  .voice-btn.listening svg { stroke: #ff453a; animation: blink 0.6s infinite; }
-  .voice-btn.listening .voice-btn-text { color: #ff453a; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .chip { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: #1e2a1e; color: #30d158; border: 1px solid #1a3a1a; }
-  .log { font-size: 12px; color: #48484a; text-align: center; min-height: 16px; }
+  .log { font-size: 12px; color: #48484a; text-align: center; min-height: 16px; margin-top: 8px; }
+
   .note { margin-top: 20px; font-size: 11px; color: #48484a; background: #141418; border: 1px solid #222228; border-radius: 12px; padding: 12px 14px; line-height: 1.6; max-width: 360px; width: 100%; text-align: center; }
   .note a { color: #1c86f5; text-decoration: none; }
 </style>
@@ -103,6 +109,7 @@
   <button class="connect-btn" id="connect-btn" onclick="connectBLE()">Connect</button>
 </div>
 
+<!-- D-pad -->
 <div class="dpad">
   <div class="cell-empty"></div>
   <button class="dpad-btn" id="btn-F" disabled>
@@ -132,47 +139,45 @@
   <div class="cell-empty"></div>
 </div>
 
-<div class="hint">Hold a button to move · Release to stop</div>
-
-<div class="voice-section">
-  <div class="voice-label">Voice command</div>
-  <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
-    <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
-    <span class="voice-btn-text" id="voice-label">Tap to speak</span>
-  </button>
-  <div class="chips">
-    <span class="chip">forward</span>
-    <span class="chip">back</span>
-    <span class="chip">left</span>
-    <span class="chip">right</span>
-    <span class="chip">stop</span>
+<!-- Joystick -->
+<div class="joystick-section">
+  <div class="joystick-label">Joystick</div>
+  <div class="joystick-wrap disabled" id="joystick">
+    <span class="zone-label top">F</span>
+    <span class="zone-label bottom">B</span>
+    <span class="zone-label left">L</span>
+    <span class="zone-label right">R</span>
+    <div class="joystick-knob" id="knob"></div>
   </div>
+  <div class="cmd-display" id="cmd-display">—</div>
 </div>
 
-<div class="log" id="log">—</div>
+<div class="log" id="log"></div>
 
 <div class="note">
   On iPhone use <a href="https://apps.apple.com/app/bluefy/id1492822055">Bluefy</a> or
   <a href="https://apps.apple.com/app/webble/id1193531073">WebBLE</a> app.
-  Chrome on Android works natively.
 </div>
 
 <script>
 const SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const CHAR_UUID    = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 let bleChar = null;
-let recognition = null;
-let listening = false;
+let lastCmd = null;
 
 function setStatus(text, state) {
   document.getElementById('status-text').textContent = text;
   document.getElementById('dot').className = 'dot' + (state ? ' ' + state : '');
 }
 function setLog(msg) { document.getElementById('log').textContent = msg; }
+
 function setDpad(enabled) {
   ['F','B','L','R','S'].forEach(id => {
     document.getElementById('btn-' + id).disabled = !enabled;
   });
+  const joy = document.getElementById('joystick');
+  if (enabled) joy.classList.remove('disabled');
+  else joy.classList.add('disabled');
 }
 
 async function connectBLE() {
@@ -183,7 +188,6 @@ async function connectBLE() {
     setDpad(false);
     btn.textContent = 'Connect';
     btn.classList.remove('disconnect');
-    setLog('Disconnected');
     return;
   }
   try {
@@ -200,7 +204,6 @@ async function connectBLE() {
       btn.textContent = 'Connect';
       btn.classList.remove('disconnect');
       btn.disabled = false;
-      setLog('Connection lost — tap Connect to reconnect');
     });
     const server  = await device.gatt.connect();
     const service = await server.getPrimaryService(SERVICE_UUID);
@@ -210,7 +213,7 @@ async function connectBLE() {
     btn.textContent = 'Disconnect';
     btn.classList.add('disconnect');
     btn.disabled = false;
-    setLog('Ready — hold buttons to move');
+    setLog('Ready');
   } catch(e) {
     setStatus('Not connected', '');
     btn.disabled = false;
@@ -219,38 +222,28 @@ async function connectBLE() {
 }
 
 async function sendCmd(cmd) {
-  if (!bleChar) return;
+  if (!bleChar || cmd === lastCmd) return;
+  lastCmd = cmd;
   try {
     await bleChar.writeValue(new TextEncoder().encode(cmd));
     const labels = { F:'Forward', B:'Backward', L:'Left', R:'Right', S:'Stop' };
-    setLog(cmd === 'S' ? 'Stopped' : '→ ' + labels[cmd]);
+    setLog('→ ' + labels[cmd]);
   } catch(e) {
     setLog('Send error: ' + e.message);
   }
 }
 
-// Press and hold logic
+// ---- D-pad press and hold ----
 const dirBtns = [
   { id: 'btn-F', cmd: 'F' },
   { id: 'btn-B', cmd: 'B' },
-  { id: 'btn-L', cmd: 'L' },
-  { id: 'btn-R', cmd: 'R' },
+  { id: 'btn-L', cmd: 'R' },
+  { id: 'btn-R', cmd: 'L' },
 ];
-
 dirBtns.forEach(({ id, cmd }) => {
   const btn = document.getElementById(id);
-
-  function onPress(e) {
-    e.preventDefault();
-    btn.classList.add('pressed');
-    sendCmd(cmd);
-  }
-  function onRelease(e) {
-    e.preventDefault();
-    btn.classList.remove('pressed');
-    sendCmd('S');
-  }
-
+  function onPress(e) { e.preventDefault(); btn.classList.add('pressed'); sendCmd(cmd); }
+  function onRelease(e) { e.preventDefault(); btn.classList.remove('pressed'); sendCmd('S'); }
   btn.addEventListener('touchstart',  onPress,   { passive: false });
   btn.addEventListener('touchend',    onRelease, { passive: false });
   btn.addEventListener('touchcancel', onRelease, { passive: false });
@@ -258,40 +251,92 @@ dirBtns.forEach(({ id, cmd }) => {
   btn.addEventListener('mouseup',     onRelease);
   btn.addEventListener('mouseleave',  onRelease);
 });
+document.getElementById('btn-S').addEventListener('click', () => { lastCmd = null; sendCmd('S'); });
 
-// Stop button — tap only
-document.getElementById('btn-S').addEventListener('click', () => sendCmd('S'));
+// ---- Joystick ----
+const joystick = document.getElementById('joystick');
+const knob     = document.getElementById('knob');
+const cmdDisp  = document.getElementById('cmd-display');
+const RADIUS   = 100; // half of joystick-wrap width
+const DEADZONE = 28;  // px from center = idle
 
-// Voice
-function toggleVoice() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { setLog('Speech not supported in this browser'); return; }
-  if (listening) { recognition && recognition.stop(); return; }
-  recognition = new SR();
-  recognition.lang = 'en-US';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-  recognition.onstart = () => {
-    listening = true;
-    document.getElementById('voice-btn').classList.add('listening');
-    document.getElementById('voice-label').textContent = 'Listening…';
-  };
-  recognition.onend = () => {
-    listening = false;
-    document.getElementById('voice-btn').classList.remove('listening');
-    document.getElementById('voice-label').textContent = 'Tap to speak';
-  };
-  recognition.onresult = (e) => {
-    const heard = e.results[0][0].transcript.toLowerCase().trim();
-    setLog('Heard: "' + heard + '"');
-    const map = { forward:'F', back:'B', backward:'B', left:'L', right:'R', stop:'S' };
-    const key = Object.keys(map).find(k => heard.includes(k));
-    if (key) sendCmd(map[key]);
-    else setLog('"' + heard + '" not recognised');
-  };
-  recognition.onerror = (e) => setLog('Mic error: ' + e.error);
-  recognition.start();
+let joystickActive = false;
+let joyOrigin = { x: 0, y: 0 };
+
+function getJoyCmd(dx, dy) {
+  const dist = Math.sqrt(dx*dx + dy*dy);
+  if (dist < DEADZONE) return 'S';
+  if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? 'L' : 'R';
+  return dy > 0 ? 'B' : 'F';
 }
+
+function moveKnob(dx, dy) {
+  const dist = Math.sqrt(dx*dx + dy*dy);
+  const maxDist = RADIUS - 36;
+  const clamped = Math.min(dist, maxDist);
+  const angle = Math.atan2(dy, dx);
+  const kx = Math.cos(angle) * clamped;
+  const ky = Math.sin(angle) * clamped;
+  knob.style.transform = `translate(calc(-50% + ${kx}px), calc(-50% + ${ky}px))`;
+}
+
+function resetKnob() {
+  knob.style.transform = 'translate(-50%, -50%)';
+  knob.classList.remove('active');
+  cmdDisp.textContent = '—';
+  lastCmd = null;
+  sendCmd('S');
+}
+
+joystick.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  joystickActive = true;
+  knob.classList.add('active');
+  const touch = e.touches[0];
+  const rect = joystick.getBoundingClientRect();
+  joyOrigin.x = rect.left + rect.width / 2;
+  joyOrigin.y = rect.top + rect.height / 2;
+  const dx = touch.clientX - joyOrigin.x;
+  const dy = touch.clientY - joyOrigin.y;
+  moveKnob(dx, dy);
+  const cmd = getJoyCmd(dx, dy);
+  cmdDisp.textContent = { F:'Forward', B:'Backward', L:'Left', R:'Right', S:'Idle' }[cmd];
+  sendCmd(cmd);
+}, { passive: false });
+
+joystick.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (!joystickActive) return;
+  const touch = e.touches[0];
+  const dx = touch.clientX - joyOrigin.x;
+  const dy = touch.clientY - joyOrigin.y;
+  moveKnob(dx, dy);
+  const cmd = getJoyCmd(dx, dy);
+  cmdDisp.textContent = { F:'Forward', B:'Backward', L:'Left', R:'Right', S:'Idle' }[cmd];
+  sendCmd(cmd);
+}, { passive: false });
+
+joystick.addEventListener('touchend',    () => { joystickActive = false; resetKnob(); });
+joystick.addEventListener('touchcancel', () => { joystickActive = false; resetKnob(); });
+
+// Mouse support for desktop testing
+joystick.addEventListener('mousedown', (e) => {
+  joystickActive = true;
+  knob.classList.add('active');
+  const rect = joystick.getBoundingClientRect();
+  joyOrigin.x = rect.left + rect.width / 2;
+  joyOrigin.y = rect.top + rect.height / 2;
+});
+window.addEventListener('mousemove', (e) => {
+  if (!joystickActive) return;
+  const dx = e.clientX - joyOrigin.x;
+  const dy = e.clientY - joyOrigin.y;
+  moveKnob(dx, dy);
+  const cmd = getJoyCmd(dx, dy);
+  cmdDisp.textContent = { F:'Forward', B:'Backward', L:'Left', R:'Right', S:'Idle' }[cmd];
+  sendCmd(cmd);
+});
+window.addEventListener('mouseup', () => { if (joystickActive) { joystickActive = false; resetKnob(); } });
 </script>
 </body>
 </html>
